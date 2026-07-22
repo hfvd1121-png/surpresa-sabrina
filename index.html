@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harley ❤️ Sabrina</title>
+<style>
+:root {
+  --bg1:#11070d; --bg2:#2a0d1d; --rose:#ff6b9c; --rose2:#ff9fbd;
+  --cream:#fff8fb; --text:#fff7fa; --muted:#e7c8d4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);
+  background:
+    radial-gradient(circle at 20% 10%,rgba(255,107,156,.18),transparent 28%),
+    radial-gradient(circle at 80% 30%,rgba(255,159,189,.14),transparent 25%),
+    linear-gradient(160deg,var(--bg1),var(--bg2));
+  min-height:100vh;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;
+  background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.5px);
+  background-size:34px 34px;
+}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.hidden{display:none!important}
+.hero{text-align:center;max-width:760px;animation:fadeIn 1.2s ease}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--rose2);font-size:.8rem}
+h1{font-family:Georgia,serif;font-size:clamp(2.7rem,9vw,6rem);margin:.2em 0;text-shadow:0 8px 28px rgba(0,0,0,.35)}
+.subtitle{font-size:clamp(1.05rem,3vw,1.35rem);color:var(--muted);line-height:1.7}
+.btn{
+  border:0;border-radius:999px;padding:15px 24px;font-size:1rem;font-weight:700;
+  background:linear-gradient(135deg,var(--rose),var(--rose2));color:#2a0d1d;
+  cursor:pointer;box-shadow:0 14px 34px rgba(255,107,156,.28);transition:.2s;
+}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.heart-main{font-size:4rem;display:inline-block;animation:pulse 1.6s infinite}
+.story{max-width:820px;margin:auto;text-align:center;padding:70px 22px}
+.story p{font-size:clamp(1.2rem,3.5vw,1.8rem);line-height:1.7;margin:1.6em 0}
+.story .highlight{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.8rem);color:var(--rose2)}
+.languages{max-width:980px;margin:auto;padding:30px 20px 90px}
+.languages h2,.final h2{font-family:Georgia,serif;font-size:clamp(2rem,6vw,4rem);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.language-card{
+  display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);opacity:0;transform:translateY(18px);
+  transition:.6s ease;
+}
+.language-card.show{opacity:1;transform:none}
+.flag{font-size:2rem}
+.language-card small{display:block;color:var(--muted);margin-bottom:4px}
+.language-card strong{font-size:1.05rem}
+.final{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:38px 22px}
+.final-inner{max-width:760px}
+.quote{font-family:Georgia,serif;font-size:clamp(1.5rem,5vw,3rem);line-height:1.45}
+.signature{margin-top:34px;font-size:1.1rem;color:var(--muted)}
+.names{font-family:Georgia,serif;font-size:clamp(2.2rem,7vw,4.8rem);margin:.35em 0;color:var(--rose2)}
+.footer{padding:18px;text-align:center;color:#cda7b7;font-size:.85rem}
+.floating-heart{position:fixed;bottom:-30px;pointer-events:none;animation:floatUp linear forwards;z-index:5}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#fff;pointer-events:none;animation:spark 1s forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(540deg);opacity:0}}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(max-width:520px){.screen{padding:20px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section id="intro" class="screen">
+  <div class="hero">
+    <div class="heart-main">❤️</div>
+    <p class="eyebrow">Uma mensagem feita especialmente para você</p>
+    <h1>Harley & Sabrina</h1>
+    <p class="subtitle">Existem milhares de maneiras de dizer “eu te amo”. Mas nenhuma delas consegue explicar tudo o que eu sinto por você.</p>
+    <button class="btn" id="openBtn" type="button">Abrir minha surpresa</button>
+  </div>
+</section>
+
+<main id="content" class="hidden">
+  <section class="story">
+    <p>Oi, meu amor...</p>
+    <p>Antes de continuar, quero que saiba que tudo isso foi preparado com muito carinho, porque você merece saber o quanto é importante para mim.</p>
+    <p class="highlight">Você é meu presente de Deus.</p>
+    <p>Então eu procurei cinquenta maneiras diferentes de dizer a mesma coisa...</p>
+  </section>
+
+  <section class="languages">
+    <h2>Eu te amo em 50 idiomas 🌍</h2>
+    <div class="grid" id="languageGrid">
+      <article class="language-card"><span class="flag">🇧🇷</span><div><small>Português</small><strong>Eu te amo</strong></div></article>
+<article class="language-card"><span class="flag">🇺🇸</span><div><small>Inglês</small><strong>I love you</strong></div></article>
+<article class="language-card"><span class="flag">🇪🇸</span><div><small>Espanhol</small><strong>Te amo</strong></div></article>
+<article class="language-card"><span class="flag">🇫🇷</span><div><small>Francês</small><strong>Je t’aime</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇹</span><div><small>Italiano</small><strong>Ti amo</strong></div></article>
+<article class="language-card"><span class="flag">🇩🇪</span><div><small>Alemão</small><strong>Ich liebe dich</strong></div></article>
+<article class="language-card"><span class="flag">🇷🇺</span><div><small>Russo</small><strong>Я тебя люблю</strong></div></article>
+<article class="language-card"><span class="flag">🇨🇳</span><div><small>Mandarim</small><strong>我爱你</strong></div></article>
+<article class="language-card"><span class="flag">🇯🇵</span><div><small>Japonês</small><strong>愛してる</strong></div></article>
+<article class="language-card"><span class="flag">🇰🇷</span><div><small>Coreano</small><strong>사랑해</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇳</span><div><small>Hindi</small><strong>मैं तुमसे प्यार करता हूँ</strong></div></article>
+<article class="language-card"><span class="flag">🇸🇦</span><div><small>Árabe</small><strong>أحبك</strong></div></article>
+<article class="language-card"><span class="flag">🇹🇷</span><div><small>Turco</small><strong>Seni seviyorum</strong></div></article>
+<article class="language-card"><span class="flag">🇻🇳</span><div><small>Vietnamita</small><strong>Anh yêu em</strong></div></article>
+<article class="language-card"><span class="flag">🇹🇭</span><div><small>Tailandês</small><strong>ฉันรักคุณ</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇩</span><div><small>Indonésio</small><strong>Aku cinta kamu</strong></div></article>
+<article class="language-card"><span class="flag">🇲🇾</span><div><small>Malaio</small><strong>Saya cinta padamu</strong></div></article>
+<article class="language-card"><span class="flag">🇧🇩</span><div><small>Bengali</small><strong>আমি তোমাকে ভালোবাসি</strong></div></article>
+<article class="language-card"><span class="flag">🇵🇰</span><div><small>Urdu</small><strong>میں تم سے محبت کرتا ہوں</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇷</span><div><small>Persa</small><strong>دوستت دارم</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇱</span><div><small>Hebraico</small><strong>אני אוהב אותך</strong></div></article>
+<article class="language-card"><span class="flag">🇺🇦</span><div><small>Ucraniano</small><strong>Я тебе кохаю</strong></div></article>
+<article class="language-card"><span class="flag">🇵🇱</span><div><small>Polonês</small><strong>Kocham cię</strong></div></article>
+<article class="language-card"><span class="flag">🇳🇱</span><div><small>Holandês</small><strong>Ik hou van jou</strong></div></article>
+<article class="language-card"><span class="flag">🇸🇪</span><div><small>Sueco</small><strong>Jag älskar dig</strong></div></article>
+<article class="language-card"><span class="flag">🇳🇴</span><div><small>Norueguês</small><strong>Jeg elsker deg</strong></div></article>
+<article class="language-card"><span class="flag">🇩🇰</span><div><small>Dinamarquês</small><strong>Jeg elsker dig</strong></div></article>
+<article class="language-card"><span class="flag">🇫🇮</span><div><small>Finlandês</small><strong>Minä rakastan sinua</strong></div></article>
+<article class="language-card"><span class="flag">🇬🇷</span><div><small>Grego</small><strong>Σ’ αγαπώ</strong></div></article>
+<article class="language-card"><span class="flag">🇨🇿</span><div><small>Tcheco</small><strong>Miluji tě</strong></div></article>
+<article class="language-card"><span class="flag">🇸🇰</span><div><small>Eslovaco</small><strong>Ľúbim ťa</strong></div></article>
+<article class="language-card"><span class="flag">🇭🇺</span><div><small>Húngaro</small><strong>Szeretlek</strong></div></article>
+<article class="language-card"><span class="flag">🇷🇴</span><div><small>Romeno</small><strong>Te iubesc</strong></div></article>
+<article class="language-card"><span class="flag">🇧🇬</span><div><small>Búlgaro</small><strong>Обичам те</strong></div></article>
+<article class="language-card"><span class="flag">🇷🇸</span><div><small>Sérvio</small><strong>Волим те</strong></div></article>
+<article class="language-card"><span class="flag">🇭🇷</span><div><small>Croata</small><strong>Volim te</strong></div></article>
+<article class="language-card"><span class="flag">🇸🇮</span><div><small>Esloveno</small><strong>Ljubim te</strong></div></article>
+<article class="language-card"><span class="flag">🇱🇹</span><div><small>Lituano</small><strong>Aš tave myliu</strong></div></article>
+<article class="language-card"><span class="flag">🇱🇻</span><div><small>Letão</small><strong>Es tevi mīlu</strong></div></article>
+<article class="language-card"><span class="flag">🇪🇪</span><div><small>Estoniano</small><strong>Ma armastan sind</strong></div></article>
+<article class="language-card"><span class="flag">🇵🇭</span><div><small>Filipino</small><strong>Mahal kita</strong></div></article>
+<article class="language-card"><span class="flag">🇹🇿</span><div><small>Suaíli</small><strong>Nakupenda</strong></div></article>
+<article class="language-card"><span class="flag">🇪🇹</span><div><small>Amárico</small><strong>እወድሃለሁ</strong></div></article>
+<article class="language-card"><span class="flag">🇳🇵</span><div><small>Nepalês</small><strong>म तिमीलाई माया गर्छु</strong></div></article>
+<article class="language-card"><span class="flag">🇱🇰</span><div><small>Cingalês</small><strong>මම ඔයාට ආදරෙයි</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇳</span><div><small>Tâmil</small><strong>நான் உன்னை காதலிக்கிறேன்</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇳</span><div><small>Telugu</small><strong>నేను నిన్ను ప్రేమిస్తున్నాను</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇳</span><div><small>Marata</small><strong>मी तुझ्यावर प्रेम करतो</strong></div></article>
+<article class="language-card"><span class="flag">🇮🇳</span><div><small>Gujarati</small><strong>હું તને પ્રેમ કરું છું</strong></div></article>
+<article class="language-card"><span class="flag">🇰🇪</span><div><small>Oromo</small><strong>Sin jaalladha</strong></div></article>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="final-inner">
+      <p class="quote">“Mesmo que eu aprendesse todos os idiomas do mundo, ainda faltariam palavras para explicar o tamanho do meu amor por você.”</p>
+      <h2 class="names">Harley ❤️ Sabrina</h2>
+      <p class="quote">Eu escolho você todos os dias da minha vida.</p>
+      <p class="signature">Com amor, seu futuro marido. 💍❤️</p>
+    </div>
+  </section>
+</main>
+
+<div class="footer">Feito com amor, especialmente para Sabrina.</div>
+
+<script>
+const openBtn = document.getElementById('openBtn');
+const intro = document.getElementById('intro');
+const content = document.getElementById('content');
+const cards = [...document.querySelectorAll('.language-card')];
+
+function heartRain() {
+  const heart = document.createElement('div');
+  heart.className = 'floating-heart';
+  heart.textContent = ['❤️','💗','💕','💖'][Math.floor(Math.random()*4)];
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (16 + Math.random()*26) + 'px';
+  heart.style.animationDuration = (4 + Math.random()*4) + 's';
+  heart.style.opacity = .45 + Math.random()*.5;
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8500);
+}
+
+function burst(x,y) {
+  for(let i=0;i<16;i++) {
+    const s=document.createElement('span');
+    s.className='spark';
+    s.style.left=x+'px'; s.style.top=y+'px';
+    const a=Math.random()*Math.PI*2, d=40+Math.random()*90;
+    s.style.setProperty('--x',Math.cos(a)*d+'px');
+    s.style.setProperty('--y',Math.sin(a)*d+'px');
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1100);
+  }
+}
+
+openBtn.addEventListener('click', e => {
+  burst(e.clientX,e.clientY);
+  intro.style.transition='opacity .8s ease';
+  intro.style.opacity='0';
+  setTimeout(() => {
+    intro.classList.add('hidden');
+    content.classList.remove('hidden');
+    window.scrollTo({top:0,behavior:'smooth'});
+    cards.forEach((card,i)=>setTimeout(()=>card.classList.add('show'),250+i*90));
+    setInterval(heartRain,420);
+  },700);
+});
+</script>
+</body>
+</html>
